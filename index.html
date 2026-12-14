@@ -1,322 +1,206 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fafbfc">
+<meta name="theme-color" content="#0f1b33">
 <meta name="description" content="Advantage Protection — book your appointment or complete your fact find.">
 <title>Advantage Protection — Start here</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 
 <style>
 /* ============================================================
-   ADVANTAGE PROTECTION · SPLASH · V1
-   Two destinations. Nothing else.
+   ADVANTAGE PROTECTION · SPLASH · V2
+   Mirrors the index page: fixed top bar, navy hero, overlapping
+   bubble cards, pill buttons, navy card footer.
    ============================================================ */
 
-:root {
-    color-scheme: light;
+:root{color-scheme:light;--paper:#fff;--tint:#f3f6fb;--ink:#111827;--ink2:#4b5563;--rule:#e5e8ee;--navy:#0f1b33;
+--red:#d81b3c;--blue:#3b67a8;--ok:#0b7c49;--a:var(--red);--fd:'Clash Display',system-ui,sans-serif;--fb:'Satoshi',system-ui,sans-serif;--bar:64px}
+[data-theme="dark"]{color-scheme:dark;--paper:#0e1116;--tint:#141922;--ink:#f3f4f6;--ink2:#b7beca;--rule:#262c36;--red:#ff6a82;--blue:#8db4ea;--ok:#5fe0a3;--navy:#0a1222}
 
-    --gutter: clamp(20px, 5vw, 64px);
-    --r: 16px;
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--fb);font-size:16px;line-height:1.65;color:var(--ink);background:var(--paper);padding-top:var(--bar);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100vh;display:flex;flex-direction:column}
+img{max-width:100%;display:block}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:4px}
+.w{max-width:1120px;margin-inline:auto;padding-inline:24px}
+h1,h2,h3,h4{font-family:var(--fd);font-weight:600;line-height:1.15;letter-spacing:-.02em}
+p{color:var(--ink2)}strong{color:var(--ink)}
+.chip{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:6px 12px;display:inline-flex;align-items:center}
+.chip img{height:28px;width:auto}
 
-    --paper: #fafbfc;
-    --paper-2: #f2f5f7;
-    --card: #ffffff;
-    --ink: #1f2429;
-    --muted: #5c6b78;
-    --rule: #e3e9ee;
+/* ============================================================
+   TOP BAR — fixed, identical to the index page
+   ============================================================ */
+.bar{position:fixed;inset:0 0 auto;height:var(--bar);z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.bar .w{height:100%;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--fd);font-weight:600;font-size:15px;color:var(--ink)}
+.tag{font-size:13px;font-weight:500;color:var(--ink2)}
+@media(max-width:860px){.brand span{display:none}.tag{display:none}}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border:1px solid var(--ok);border-radius:999px;font-weight:700;font-size:13px;color:var(--ink);white-space:nowrap}
+.pill svg{width:15px;height:15px;color:var(--ok);flex:0 0 auto}
+@media(max-width:700px){.pill{display:none}}
+.ib{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.ib svg{width:17px;height:17px}.moon{display:none}
+[data-theme="dark"] .moon{display:block}[data-theme="dark"] .sun{display:none}
+@media(max-width:520px){.bar .w{gap:8px}.chip{padding:4px 8px}.chip img{height:22px}}
 
-    --accent: #e91837;
-    --accent-deep: #b8122c;
-    --accent-wash: rgba(233, 24, 55, 0.10);
-    --accent-rule: rgba(233, 24, 55, 0.30);
+/* ============================================================
+   HERO — navy gradient band, index style
+   ============================================================ */
+.hero{background:radial-gradient(circle at 90% 0,rgba(216,27,60,.4),transparent 45%),radial-gradient(circle at 0 100%,rgba(59,103,168,.45),transparent 50%),var(--navy);color:#fff;padding:64px 0 130px;flex:1;display:flex;align-items:center}
+.kicker{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9fb0c9;margin-bottom:24px}
+.kicker::before{content:"";width:24px;height:2px;background:var(--red);flex:0 0 auto}
+.kicker::after{content:"";flex:1;max-width:220px;height:1px;background:rgba(255,255,255,.18)}
+.hero h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.03em;max-width:18ch;margin-bottom:20px;line-height:1.12}
+.hero h1 em{display:block;font-style:normal;font-size:.55em;font-weight:500;letter-spacing:-.015em;color:#ffb3c0;margin-top:16px;max-width:none;line-height:1.3}
+.hero p.lede{color:#d7e0ef;font-size:clamp(16px,1.5vw,18px);max-width:56ch;line-height:1.8}
+.hero strong{color:#fff}
 
-    --font: 'Bricolage Grotesque', system-ui, sans-serif;
-    --serif: 'Instrument Serif', Georgia, serif;
-}
+/* ============================================================
+   BUBBLE CARDS overlapping the hero — index path-card style
+   ============================================================ */
+.cards{display:grid;gap:20px;margin-top:-84px;position:relative;padding-bottom:8px}
+@media(min-width:800px){.cards{grid-template-columns:1fr 1fr}}
+.card{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--a);border-radius:16px;padding:28px;box-shadow:0 24px 50px -24px rgba(10,18,34,.45);text-decoration:none;color:inherit;transition:transform .18s ease,filter .18s ease;min-height:190px}
+.card:hover{transform:translateY(-3px)}
+.card:hover .btn{filter:brightness(1.1)}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.card .num{font-family:var(--fd);font-weight:600;font-size:15px;color:var(--a);letter-spacing:.05em}
+.card h2{font-size:24px;color:var(--a);margin-bottom:6px}
+.card .desc{font-size:15.5px;margin-bottom:20px}
 
-html { -webkit-text-size-adjust: 100%; }
+.btn{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:12px 22px;border-radius:999px;background:var(--a);color:#fff;font-family:var(--fd);font-weight:600;font-size:15px;text-decoration:none;transition:filter .2s}
+.btn:hover{filter:brightness(1.1)}
+[data-theme="dark"] .btn{color:#0e1116}
+.btn .arr{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.22);flex:0 0 auto}
+.btn .arr svg{width:12px;height:12px}
+[data-theme="dark"] .btn .arr{background:rgba(0,0,0,.12)}
+.card .meta{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink2)}
 
-body {
-    font-family: var(--font);
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--ink);
-    background: var(--paper);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+/* ============================================================
+   FOOTER — navy band with card, matching the main pages
+   ============================================================ */
+footer{background:linear-gradient(180deg,#10203e,#0a1530);border-top:1px solid rgba(255,255,255,.12);color:#aeb7c7;padding:56px 0 24px}
+.fcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-top:4px solid var(--red);border-radius:18px;padding:26px;box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+.fcard .m{font-family:var(--fd);font-size:20px;font-weight:600;color:#fff;margin-bottom:10px}
+.fcard p{color:#c4cfe2;font-size:13.5px;line-height:1.75;max-width:none}
+.fcard strong{color:#fff}
+.fcred{border-top:1px solid rgba(255,255,255,.12);margin-top:24px;padding-top:14px;font-size:12px;text-align:center;color:#8b97ab}
 
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-img { max-width: 100%; display: block; }
-::selection { background: var(--accent-wash); }
-
-:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 6px;
-}
-
-.shell {
-    width: 100%;
-    max-width: 900px;
-    margin-inline: auto;
-    padding-inline: var(--gutter);
-}
-
-/* ---- Masthead ---- */
-.masthead {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px var(--gutter);
-    background: var(--card);
-    border-bottom: 1px solid var(--rule);
-}
-.masthead img { height: 32px; width: auto; }
-.pill {
-    font-size: 11.5px;
-    font-weight: 650;
-    color: var(--accent-deep);
-    background: var(--accent-wash);
-    border-radius: 999px;
-    padding: 5px 12px;
-    white-space: nowrap;
-}
-@media (min-width: 700px) {
-    .masthead img { height: 38px; }
-    .pill { font-size: 13px; padding: 6px 14px; }
-}
-
-/* ---- Main ---- */
-main {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    padding-block: clamp(36px, 8vh, 80px);
-}
-
-.intro {
-    max-width: 44ch;
-    margin-bottom: clamp(26px, 4vh, 40px);
-}
-
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent-deep);
-    margin-bottom: 12px;
-}
-.eyebrow::before {
-    content: "";
-    width: 22px;
-    height: 2px;
-    background: var(--accent);
-}
-
-h1 {
-    font-size: clamp(26px, 5.6vw, 38px);
-    font-weight: 700;
-    line-height: 1.06;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-}
-h1 em {
-    display: block;
-    font-style: normal;
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    color: var(--accent-deep);
-}
-
-.intro p {
-    margin-top: 14px;
-    font-size: 15.5px;
-    line-height: 1.65;
-    color: var(--ink);
-    text-wrap: pretty;
-}
-
-/* ---- Cards ---- */
-.cards {
-    display: grid;
-    gap: 14px;
-}
-@media (min-width: 720px) {
-    .cards { grid-template-columns: 1fr 1fr; gap: 18px; }
-}
-
-.card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 24px 22px;
-    background: var(--card);
-    border: 1px solid var(--rule);
-    border-radius: var(--r);
-    text-decoration: none;
-    color: inherit;
-    box-shadow: 0 12px 30px -24px rgba(28, 47, 61, 0.45);
-    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
-    min-height: 168px;
-}
-.card:hover,
-.card:focus-visible {
-    border-color: var(--accent-rule);
-    box-shadow: 0 18px 38px -24px rgba(28, 47, 61, 0.5);
-    transform: translateY(-2px);
-}
-@media (prefers-reduced-motion: reduce) {
-    .card { transition: none; }
-    .card:hover, .card:focus-visible { transform: none; }
-}
-
-.card .num {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 22px;
-    line-height: 1;
-    color: var(--accent-deep);
-}
-
-.card h2 {
-    font-size: clamp(19px, 2.4vw, 22px);
-    font-weight: 700;
-    letter-spacing: -0.022em;
-    line-height: 1.15;
-    text-wrap: balance;
-}
-
-.card .desc {
-    font-size: 14.5px;
-    line-height: 1.6;
-    color: var(--muted);
-}
-
-.card .meta {
-    margin-top: auto;
-    padding-top: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 13px;
-    font-weight: 650;
-    color: var(--accent-deep);
-}
-
-.card .arrow {
-    flex: 0 0 auto;
-    width: 22px;
-    height: 22px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--accent-wash);
-    transition: background 0.18s ease;
-}
-.card:hover .arrow,
-.card:focus-visible .arrow { background: var(--accent); color: #fff; }
-
-.card .arrow svg { width: 12px; height: 12px; }
-
-/* ---- Footer ---- */
-.colophon {
-    border-top: 1px solid var(--rule);
-    padding-block: 22px 28px;
-    font-size: 12px;
-    line-height: 1.65;
-    color: var(--muted);
-}
-.colophon-inner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 18px;
-    justify-content: space-between;
-    align-items: baseline;
-}
-.colophon strong { color: var(--accent-deep); font-weight: 650; }
+@media(max-width:640px){:root{--bar:58px}.w,.bar .w{padding-inline:16px}.hero{padding:48px 0 120px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 
-<header class="masthead">
-    <img src="bbb.png" alt="Advantage Protection">
-    <span class="pill">Free &middot; No obligation</span>
+<header class="bar">
+    <div class="w">
+        <a class="brand" href="#"><span class="chip"><img src="bbb.png" alt="Advantage Protection"></span><span>Advantage Protection</span></a>
+        <span class="tag">Income protection &middot; life &amp; critical illness cover</span>
+        <div class="top-right">
+            <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free &middot; No obligation</span>
+            <button class="ib" id="themeToggle" type="button" aria-label="Switch light or dark theme">
+                <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+                <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg>
+            </button>
+        </div>
+    </div>
 </header>
 
-<main>
-    <div class="shell">
+<main id="top">
 
-        <div class="intro">
-            <p class="eyebrow">Advantage Protection</p>
-            <h1>Two things to do <em>Pick where you left off</em></h1>
-            <p>
-                Everything you need is in one of the two links below. Both are quick, and neither
-                commits you to anything.
+<!-- ============ HERO ============ -->
+<section class="hero">
+    <div class="w">
+        <p class="kicker">Advantage Protection</p>
+        <h1>Two things to do <em>Pick where you left off</em></h1>
+        <p class="lede">
+            Everything you need is in one of the two links below. Both are quick, and neither
+            commits you to anything.
+        </p>
+    </div>
+</section>
+
+<!-- ============ BUBBLE CARDS ============ -->
+<div class="w">
+    <div class="cards">
+
+        <a class="card" href="https://advantageprotection.github.io/income_protection/book_fact_find_with_laurence.html">
+            <span class="num">01</span>
+            <h2>Your fact find</h2>
+            <p class="desc">
+                Tell us about your circumstances, your mortgage and any cover you already have, so we
+                can put the right recommendation together.
             </p>
-        </div>
-
-        <div class="cards">
-
-            <a class="card" href="https://advantageprotection.github.io/income_protection/book_fact_find_with_laurence.html">
-                <span class="num">01</span>
-                <h2>Your fact find</h2>
-                <p class="desc">
-                    Tell us about your circumstances, your mortgage and any cover you already have, so we
-                    can put the right recommendation together.
-                </p>
-                <span class="meta">
-                    Start your fact find
-                    <span class="arrow" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
-                    </span>
+            <span class="btn">Start your fact find
+                <span class="arr" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
                 </span>
-            </a>
+            </span>
+            <span class="meta">Around 15 minutes &middot; No commitment</span>
+        </a>
 
-            <a class="card" href="https://advantageprotection.github.io/income_protection/book_application_follow_up.html">
-                <span class="num">02</span>
-                <h2>Your next appointment</h2>
-                <p class="desc">
-                    Around 40 minutes with Laurence to complete the medical questions and set up your
-                    application with your recommended providers.
-                </p>
-                <span class="meta">
-                    Book your appointment
-                    <span class="arrow" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
-                    </span>
+        <a class="card" href="https://advantageprotection.github.io/income_protection/book_application_follow_up.html">
+            <span class="num">02</span>
+            <h2>Your next appointment</h2>
+            <p class="desc">
+                Around 40 minutes with Laurence to complete the medical questions and set up your
+                application with your recommended providers.
+            </p>
+            <span class="btn">Book your appointment
+                <span class="arr" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
                 </span>
-            </a>
-
-        </div>
+            </span>
+            <span class="meta">40 minutes with Laurence &middot; Application stage</span>
+        </a>
 
     </div>
+</div>
+
 </main>
 
-<footer class="colophon">
-    <div class="shell colophon-inner">
-        <span>Advantage Financial Solutions &middot; <strong>FCA 965036</strong></span>
-        <span>Protection advice is free. We're paid commission by the provider, never by you.</span>
-        <span>&copy; 2026</span>
+<!-- ============ FOOTER ============ -->
+<footer>
+    <div class="w">
+        <div class="fcard">
+            <p class="m">Our Experience. Your Advantage.</p>
+            <p><strong>Advantage Financial Solutions · FCA 965036</strong><br>Based in Bristol — advising clients across the UK. Protection advice is completely free; if a protection policy is arranged, Advantage FS is paid commission by the provider — never by you.</p>
+        </div>
+        <p class="fcred">© 2026 Advantage Financial Solutions &middot; Created by Gavin Hoffman Web Services</p>
     </div>
 </footer>
+
+<script>
+(function () {
+    'use strict';
+
+    var root = document.documentElement;
+    var themeBtn = document.getElementById('themeToggle');
+
+    /* ---------- Theme: light/dark, same key + behaviour as the main pages ---------- */
+    function set(t) {
+        root.setAttribute('data-theme', t);
+        try { localStorage.setItem('avs-theme', t); } catch (e) {}
+    }
+    var t = null;
+    try { t = localStorage.getItem('avs-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    set(t);
+    themeBtn.addEventListener('click', function () {
+        set(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+})();
+</script>
 
 </body>
 </html>
